@@ -7,6 +7,7 @@ const PartModel = require('../models/partModel');
 const { simplify, makerify, BOTTOM_LAYER_BUTTON_ENLARGEMENT } = require('../utils/utils');
 const makerjs = require('makerjs');
 const { Resvg } = require('@resvg/resvg-js');
+const { listDesigns } = require('../utils/listDesigns');
 
 const createPNG = (svgData) => {
   const resvg = new Resvg(svgData, { background: 'white' });
@@ -42,14 +43,7 @@ router.post('/', async (req, res) => {
 });
 
 // Get all components (panelDimensions: [0, 0])
-router.get('/', async (req, res) => {
-  try {
-    const components = await PanelDesign.find({ panelDimensions: [0, 0] });
-    return res.json(components);
-  } catch (err) {
-    return res.status(500).json({ error: err.message });
-  }
-});
+router.get('/', listDesigns(true));
 
 // Get a single component by ID (and panelDimensions: [0, 0])
 router.get('/:id', async (req, res) => {

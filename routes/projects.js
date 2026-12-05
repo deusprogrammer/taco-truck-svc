@@ -6,6 +6,7 @@ const makerjs = require('makerjs');
 const { Resvg } = require('@resvg/resvg-js');
 const {partTable} = require('../data/parts.table.js');
 const PartModel = require('../models/partModel');
+const { listDesigns } = require('../utils/listDesigns');
 
 const createPNG = (svgData) => {
   const resvg = new Resvg(svgData, { background: 'white' });
@@ -40,20 +41,7 @@ router.post('/', async (req, res) => {
 });
 
 // Get all projects (panelDimensions not [0, 0])
-router.get('/', async (req, res) => {
-  try {
-    // Find all where panelDimensions is not exactly [0, 0]
-    const projects = await PanelDesign.find({
-      $or: [
-        { "panelDimensions.0": { $ne: 0 } },
-        { "panelDimensions.1": { $ne: 0 } }
-      ]
-    });
-    return res.json(projects);
-  } catch (err) {
-    return res.status(500).json({ error: err.message });
-  }
-});
+router.get('/', listDesigns());
 
 // Get a single project by ID (and panelDimensions not [0, 0])
 router.get('/:id', async (req, res) => {
