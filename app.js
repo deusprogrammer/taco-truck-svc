@@ -7,6 +7,7 @@ const cors = require('cors');
 const projectsRouter = require('./routes/projects');
 const componentsRouter = require('./routes/components');
 const partsRouter = require('./routes/parts');
+const exportsRouter = require('./routes/exports');
 const mongoose = require('mongoose');
 const bodyParser = require('body-parser');
 const jwtAuthStrategy = require('./config/passportConfig');
@@ -45,10 +46,12 @@ if (process.env.ENVIRONMENT === 'development') {
     app.use('/projects', projectsRouter);
     app.use('/components', componentsRouter);
     app.use('/parts', partsRouter);
+    app.use('/exports', exportsRouter);
 } else {
     app.use('/projects', passport.authenticate("jwt", { session: false }), projectsRouter);
     app.use('/components', passport.authenticate("jwt", { session: false }), componentsRouter);
     app.use('/parts', passport.authenticate("jwt", { session: false }), partsRouter);
+    app.use('/exports', passport.authenticate("jwt", { session: false }), exportsRouter);
 }
 
 module.exports = app;
